@@ -14,15 +14,22 @@ public class Pozycja {
         this.y += Y;
     }
 
-    public String getPozycja() {
-        return "(" + x + ", " + y + ")";
+    public String GetPozycja() {
+        return x + ", " + y;
     }
 
-    public double getX() {
-        return x;
-    }
+    public void przenies(double dt, double V, Pozycja cel) {
+        if (cel == null || dt <= 0 || V <= 0) {
+            return;
+        }
+        double dx = cel.x - x;
+        double dy = cel.y - y;
+        double odleglosc = Math.sqrt(dx * dx + dy * dy);
+        double transport = V * dt;
+        if (odleglosc <= transport) {
 
-    public double getY() {
-        return y;
-    }
-}
+        }
+
+
+
+
