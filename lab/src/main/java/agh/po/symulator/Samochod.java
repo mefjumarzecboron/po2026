@@ -19,31 +19,24 @@ public class Samochod {
         silnik.zatrzymaj();
         skrzynia.zeruj();
     }
-public static void main(String[]args){
-        Silnik silnik = new Silnik("Fiat", "Punto");
-        Sprzeglo sprzeglo = new Sprzeglo("Valeo","S4");
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("S","25",6, sprzeglo);
+
+    public static void main(String[] args) {
+        Silnik silnik = new Silnik("Volkswagen", "1.9 TDI");
+        Sprzeglo sprzeglo = new Sprzeglo("LuK", "RepSet");
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", "6HP", 6, sprzeglo);
         Pozycja pozycja = new Pozycja();
-        Samochod samochod = new Samochod(silnik,skrzynia,pozycja);
+        Samochod samochod = new Samochod(silnik, skrzynia, pozycja);
         samochod.wlacz();
         sprzeglo.wcisnij();
         skrzynia.zwiekszBieg();
         skrzynia.zmniejszBieg();
         sprzeglo.zwolnij();
 
-        pozycja.aktualizujPozycje(10,5);
-        System.out.println("silnik: "+ silnik.getProducent()+" "+silnik.getObroty());
-        System.out.println("bieg: "+skrzynia.getAktBieg());
-        System.out.println("sprzeglo wcisniete: "+ sprzeglo.getstanSprzegla());
-        System.out.println("pozycja: "+pozycja.aktualizujPozycje());
-        samochod.wylacz();;
+        pozycja.aktualizujPozycje(10, 5);
+        System.out.println("silnik: " + silnik.getProducent() + " " + silnik.getObroty());
+        System.out.println("bieg: " + skrzynia.getAktBieg());
+        System.out.println("sprzeglo wcisniete: " + sprzeglo.getstanSprzegla());
+        System.out.println("pozycja: " + pozycja.GetPozycja());
+        samochod.wylacz();
+    }
 }
-}
-
-
-
-
-
-
-
-
