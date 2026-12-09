@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="980.0"
+            style="-fx-base: #2d333b; -fx-background: #22272e; -fx-control-inner-background: #373e47; -fx-text-fill: #e6edf3;"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.samochodgui.HelloController">
+
+    <top>
+        <VBox>
+            <MenuBar style="-fx-background-color: #1c2128;">
+                <Menu text="File" style="-fx-text-fill: #ffa657;">
+                    <MenuItem text="Nowy"/>
+                    <MenuItem text="Zamknij"/>
+                </Menu>
+                <Menu text="Edit" style="-fx-text-fill: #ffa657;">
+                    <MenuItem text="Resetuj widok"/>
+                </Menu>
+            </MenuBar>
+            <ToolBar style="-fx-background-color: #2b313a;">
+                <Label text="Wybierz pojazd:" style="-fx-text-fill: #f0f6fc; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="comboPojazdow" prefWidth="210.0" style="-fx-text-fill: #ffffff;"/>
+                <Button fx:id="btnDodajPojazd" text="Dodaj nowy" style="-fx-text-fill: #ffa657; -fx-font-weight: bold;"/>
+                <Button fx:id="btnUsunPojazd" text="Usuń" style="-fx-text-fill: #ff7b72; -fx-font-weight: bold;"/>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="315.0">
+            <VBox spacing="6.0">
+                <padding>
+                    <Insets top="6.0" right="6.0" bottom="6.0" left="6.0"/>
+                </padding>
+
+                <TitledPane text="Samochód" expanded="true" style="-fx-text-fill: #ffa657;">
+                    <VBox spacing="8.0">
+                        <GridPane hgap="10.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                            </rowConstraints>
+                            <Label text="Model" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="poleModelAuto" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Nr rejestracyjny" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="poleRejestracja" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Waga" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="poleWagaAuto" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <Label text="Prędkość" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="polePredkosc" editable="false" style="-fx-text-fill: #56d364;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnWlaczAuto" text="Włącz" style="-fx-text-fill: #7ee787;"/>
+                            <Button fx:id="btnWylaczAuto" text="Wyłącz" style="-fx-text-fill: #ffa198;"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <TitledPane text="Skrzynia biegów" expanded="true" style="-fx-text-fill: #d2a8ff;">
+                    <VBox spacing="8.0">
+                        <GridPane hgap="10.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                            </rowConstraints>
+                            <Label text="Nazwa" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="poleNazwaSkrzyni" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Cena" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="poleCenaSkrzyni" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Waga" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="poleWagaSkrzyni" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <Label text="Bieg" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="poleAktualnyBieg" editable="false" style="-fx-text-fill: #d2a8ff;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnBiegWyzej" text="Zwiększ bieg" style="-fx-text-fill: #d2a8ff;"/>
+                            <Button fx:id="btnBiegNizej" text="Zmniejsz bieg" style="-fx-text-fill: #e3b341;"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <TitledPane text="Silnik" expanded="true" style="-fx-text-fill: #ffa657;">
+                    <VBox spacing="8.0">
+                        <GridPane hgap="10.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                            </rowConstraints>
+                            <Label text="Nazwa" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="poleNazwaSilnika" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Cena" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="poleCenaSilnika" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Waga" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="poleWagaSilnika" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <Label text="Obroty" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="poleObrotySilnika" editable="false" style="-fx-text-fill: #ffa657;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnDodajGazu" text="Dodaj gazu" style="-fx-text-fill: #ffa657;"/>
+                            <Button fx:id="btnUjmijGazu" text="Ujmij gazu" style="-fx-text-fill: #ffb77c;"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <TitledPane text="Sprzęgło" expanded="true" style="-fx-text-fill: #ffa657;">
+                    <VBox spacing="8.0">
+                        <GridPane hgap="10.0" vgap="6.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                            </rowConstraints>
+                            <Label text="Nazwa" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="poleNazwaSprzegla" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                            <Label text="Cena" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <TextField fx:id="poleCenaSprzegla" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                            <Label text="Waga" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="poleWagaSprzegla" editable="false" style="-fx-text-fill: #f0f6fc;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                            <Label text="Stan" style="-fx-text-fill: #adbac7;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="poleStanSprzegla" editable="false" style="-fx-text-fill: #ffa657;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                            <Button fx:id="btnWcisnijSprzeglo" text="Naciśnij" style="-fx-text-fill: #ffa657;"/>
+                            <Button fx:id="btnZwolnijSprzeglo" text="Zwolnij" style="-fx-text-fill: #adbac7;"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <AnchorPane style="-fx-background-color: #79d279;">
+            <Label text="Mapa" style="-fx-text-fill: #0f2912; -fx-font-weight: bold; -fx-font-size: 13px;" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="8.0"/>
+            <VBox alignment="CENTER" spacing="4.0" AnchorPane.leftAnchor="60.0" AnchorPane.topAnchor="45.0">
+                <ImageView fx:id="ikonaSamochodu" fitHeight="48.0" fitWidth="76.0" preserveRatio="true">
+                    <image>
+                    </image>
+                </ImageView>
+                <Label text="Car" style="-fx-text-fill: #102a43; -fx-font-weight: bold;"/>
+            </VBox>
+        </AnchorPane>
+    </center>
+
+</BorderPane>
