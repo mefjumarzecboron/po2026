@@ -21,6 +21,11 @@ public class SkrzyniaBiegow extends Komponent{
             System.out.println("Aktualny bieg: " + aktualnyBieg);
         }
     }
+public void zeruj()
+{
+    aktualnyBieg =0;
+    System.out.println("bieg="+aktualnyBieg);
+}
 
     public void zmniejszBieg() {
         if (!sprzeglo.getstanSprzegla()) {
