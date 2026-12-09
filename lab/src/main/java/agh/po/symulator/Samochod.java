@@ -24,41 +24,15 @@ public class Samochod {
     public void wylacz() {
         wlaczony = false;
         silnik.zatrzymaj();
-        skrzynia.zeruj();
     }
 
-    public static void main(String[] args) {
-        Silnik silnik = new Silnik("BMW", "2.0d");
-        Sprzeglo sprzeglo = new Sprzeglo("Valeo", "S6");
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", "6HP", 6, sprzeglo);
-        Pozycja pozycja = new Pozycja();
-
-        Samochod samochod = new Samochod("KR 105BM", "Seria 3", silnik, skrzynia, pozycja);
-
-        samochod.wlacz();
-
-        try {
-            sprzeglo.wcisnij();
-            skrzynia.zwiekszBieg();
-            skrzynia.zwiekszBieg();
-            skrzynia.zmniejszBieg();
-            sprzeglo.zwolnij();
-
-            skrzynia.zwiekszBieg();
-        } catch (Exception e) {
-            System.out.println("blad: " + e.getMessage());
+    public void jedzDo(Pozycja cel) {
+        if (wlaczony) {
+            pozycja.aktualizujPozycje(cel.getX() - pozycja.getX(), cel.getY() - pozycja.getY());
         }
+    }
 
-        Pozycja cel = new Pozycja(10, 5);
-        pozycja.przemiesc(0.1, 20, cel);
-        System.out.println(pozycja.getPozycja());
-
-        System.out.println("samochod: " + samochod.model + " (" + samochod.nrRejest + "), wlaczony: " + samochod.wlaczony);
-        System.out.println("silnik: " + silnik.getProducent() + " " + silnik.getModel() + " " + silnik.getObroty());
-        System.out.println("bieg: " + skrzynia.getAktBieg());
-        System.out.println("sprzeglo wcisniete: " + sprzeglo.getstanSprzegla());
-        System.out.println("pozycja: " + pozycja.getPozycja());
-
-        samochod.wylacz();
+    public Pozycja getAktPozycja() {
+        return pozycja;
     }
 }
