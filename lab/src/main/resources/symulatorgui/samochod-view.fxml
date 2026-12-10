@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="agh.po.symulatorgui.SamochodController"
+            style="-fx-background-color: #12151c; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+
+    <center>
+        <Pane fx:id="trackCanvas"
+              style="-fx-background-color: #1b202b; -fx-border-color: #2d3548; -fx-border-width: 1;">
+            <ImageView fx:id="vehicleSprite"
+                       layoutX="30" layoutY="40"
+                       fitWidth="72" fitHeight="48"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@/images/car.png"/>
+                </image>
+            </ImageView>
+        </Pane>
+    </center>
+
+    <right>
+        <ScrollPane fitToWidth="true" prefWidth="340"
+                    style="-fx-background: #161a24; -fx-background-color: #161a24; -fx-border-color: transparent transparent transparent #2d3548;">
+            <VBox spacing="12" style="-fx-background-color: #161a24;">
+                <padding>
+                    <Insets top="12" right="12" bottom="12" left="12"/>
+                </padding>
+
+                <VBox spacing="8" style="-fx-background-color: #1f2533; -fx-background-radius: 8; -fx-border-color: #2f384d; -fx-border-radius: 8; -fx-padding: 10;">
+                    <Label text="POJAZD" style="-fx-text-fill: #9fb3c8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    <GridPane hgap="8" vgap="6">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="42"/>
+                            <ColumnConstraints percentWidth="58"/>
+                        </columnConstraints>
+
+                        <Label text="Model" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCarModel" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Rejestracja" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPlate" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Prędkość" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtVelocity" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button fx:id="btnIgnitionOn" text="Zapłon ON" onAction="#onIgnitionOn" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <Button fx:id="btnIgnitionOff" text="Zapłon OFF" onAction="#onIgnitionOff" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="8" style="-fx-background-color: #1f2533; -fx-background-radius: 8; -fx-border-color: #2f384d; -fx-border-radius: 8; -fx-padding: 10;">
+                    <Label text="NAPĘD I OBROTY" style="-fx-text-fill: #9fb3c8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    <GridPane hgap="8" vgap="6">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="42"/>
+                            <ColumnConstraints percentWidth="58"/>
+                        </columnConstraints>
+
+                        <Label text="Silnik" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtEngineSpec" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="RPM" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRpmValue" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Skrzynia" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtGearboxSpec" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Bieg" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCurrentGear" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button fx:id="btnRevUp" text="+ Gaz" onAction="#onRevUp" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <Button fx:id="btnRevDown" text="- Gaz" onAction="#onRevDown" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #334155; -fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="btnShiftUp" text="Bieg +" onAction="#onShiftUp" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #0891b2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <Button fx:id="btnShiftDown" text="Bieg -" onAction="#onShiftDown" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #334155; -fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="8" style="-fx-background-color: #1f2533; -fx-background-radius: 8; -fx-border-color: #2f384d; -fx-border-radius: 8; -fx-padding: 10;">
+                    <Label text="SPRZĘGŁO" style="-fx-text-fill: #9fb3c8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    <GridPane hgap="8" vgap="6">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="42"/>
+                            <ColumnConstraints percentWidth="58"/>
+                        </columnConstraints>
+
+                        <Label text="Moduł" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtClutchSpec" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Pozycja" style="-fx-text-fill: #d9e2ec; -fx-font-size: 12px;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtClutchStatus" editable="false" style="-fx-background-color: #12161f; -fx-text-fill: #f0f4f8; -fx-border-color: #334e68; -fx-border-radius: 4; -fx-background-radius: 4;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button fx:id="btnClutchIn" text="Wciśnij" onAction="#onClutchIn" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                        <Button fx:id="btnClutchOut" text="Puść" onAction="#onClutchOut" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #334155; -fx-text-fill: #f8fafc; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </right>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #161a24; -fx-border-color: #2d3548 transparent transparent transparent;">
+            <padding>
+                <Insets top="8" right="12" bottom="8" left="12"/>
+            </padding>
+            <Label text="Aktywny wóz:" style="-fx-text-fill: #bcccdc; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="cmbVehicles" prefWidth="220"/>
+            <Button fx:id="btnAddVehicle" text="Nowy pojazd" onAction="#onAddVehicle" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+            <Button fx:id="btnDeleteVehicle" text="Usuń pojazd" onAction="#onDeleteVehicle" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
