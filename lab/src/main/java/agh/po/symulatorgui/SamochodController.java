@@ -1,11 +1,8 @@
 package agh.po.symulatorgui;
 
-import agh.po.symulator.Pozycja;
-import agh.po.symulator.Samochod;
-import agh.po.symulator.Silnik;
-import agh.po.symulator.SkrzyniaBiegow;
+import agh.po.symulator.*;
 import agh.po.symulator.SkrzyniaBiegow.BrakSprzeglaException;
-import agh.po.symulator.Sprzeglo;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -17,7 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
 
     @FXML private TextField txtCarModel;
     @FXML private TextField txtPlate;
@@ -67,93 +64,78 @@ public class SamochodController {
         samochody.addAll(auto1, auto2);
         cmbVehicles.setItems(samochody);
 
-        cmbVehicles.setOnAction(event -> {
-            samochod = cmbVehicles.getSelectionModel().getSelectedItem();
-            refresh();
-        });
+        cmbVehicles.setOnAction(event ->
+                ustawAktywny(cmbVehicles.getSelectionModel().getSelectedItem()));
 
         trackCanvas.setOnMouseClicked(this::onTrackClicked);
 
         if (!samochody.isEmpty()) {
             cmbVehicles.getSelectionModel().selectFirst();
-            samochod = cmbVehicles.getSelectionModel().getSelectedItem();
+            ustawAktywny(cmbVehicles.getSelectionModel().getSelectedItem());
+        } else {
+            ustawAktywny(null);
         }
-
-        refresh();
     }
 
     private void onTrackClicked(MouseEvent event) {
         if (samochod == null) return;
         samochod.jedzDo(new Pozycja(event.getX(), event.getY()));
-        refresh();
     }
 
     @FXML
     private void onIgnitionOn() {
         if (samochod == null) return;
         samochod.wlacz();
-        refresh();
     }
 
     @FXML
     private void onIgnitionOff() {
         if (samochod == null) return;
         samochod.wylacz();
-        refresh();
     }
 
     @FXML
     private void onShiftUp() {
         if (samochod == null) return;
         try {
-            samochod.skrzynia.zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (BrakSprzeglaException e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onShiftDown() {
         if (samochod == null) return;
         try {
-            samochod.skrzynia.zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (BrakSprzeglaException e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onRevUp() {
         if (samochod == null) return;
-        if (samochod.wlaczony) {
-            samochod.silnik.zwiekszObroty();
-        }
-        refresh();
+        samochod.zwiekszObroty();
     }
 
     @FXML
     private void onRevDown() {
         if (samochod == null) return;
-        if (samochod.wlaczony) {
-            samochod.silnik.zmniejszObroty();
-        }
-        refresh();
+        samochod.zmniejszObroty();
     }
 
     @FXML
     private void onClutchIn() {
         if (samochod == null) return;
-        samochod.skrzynia.getSprzeglo().wcisnij();
-        refresh();
+        samochod.wcisnijSprzeglo();
     }
 
     @FXML
     private void onClutchOut() {
         if (samochod == null) return;
-        samochod.skrzynia.getSprzeglo().zwolnij();
-        refresh();
+        samochod.zwolnijSprzeglo();
     }
 
     @FXML
@@ -168,12 +150,11 @@ public class SamochodController {
         samochody.remove(wybrany);
         if (!samochody.isEmpty()) {
             cmbVehicles.getSelectionModel().selectFirst();
-            samochod = cmbVehicles.getSelectionModel().getSelectedItem();
+            ustawAktywny(cmbVehicles.getSelectionModel().getSelectedItem());
         } else {
             cmbVehicles.getSelectionModel().clearSelection();
-            samochod = null;
+            ustawAktywny(null);
         }
-        refresh();
     }
 
     private void refresh() {
@@ -196,9 +177,7 @@ public class SamochodController {
         txtCarModel.setText(samochod.model);
         txtPlate.setText(samochod.nrRejest);
 
-        int bieg = samochod.skrzynia.getAktBieg();
-        double rpm = samochod.silnik.getObroty();
-        double predkosc = samochod.wlaczony ? rpm * 0.02 * bieg : 0.0;
+        double predkosc = samochod.getPredkosc();
         txtVelocity.setText(String.format("%.1f km/h", predkosc));
 
         Silnik silnik = samochod.silnik;
@@ -223,5 +202,21 @@ public class SamochodController {
         alert.setHeaderText(null);
         alert.setContentText(wiadomosc);
         alert.showAndWait();
+    }
+
+    @Override
+    public void update() {
+        Platform.runLater(() -> refresh());
+    }
+
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) {
+            samochod.removeListener(this);
+        }
+        samochod = nowy;
+        if (samochod != null) {
+            samochod.addListener(this);
+        }
+        refresh();
     }
 }
