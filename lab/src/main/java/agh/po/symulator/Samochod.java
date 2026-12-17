@@ -35,4 +35,9 @@ public class Samochod {
     public Pozycja getAktPozycja() {
         return pozycja;
     }
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
+    }
 }

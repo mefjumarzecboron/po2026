@@ -6,7 +6,6 @@ import agh.po.symulator.Silnik;
 import agh.po.symulator.SkrzyniaBiegow;
 import agh.po.symulator.SkrzyniaBiegow.BrakSprzeglaException;
 import agh.po.symulator.Sprzeglo;
-import javafx.animation.AnimationTimer;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -52,8 +51,6 @@ public class SamochodController {
 
     private Samochod samochod;
     private final ObservableList<Samochod> samochody = FXCollections.observableArrayList();
-    private Pozycja cel;
-    private long lastNanoTime = 0;
 
     @FXML
     public void initialize() {
@@ -72,7 +69,6 @@ public class SamochodController {
 
         cmbVehicles.setOnAction(event -> {
             samochod = cmbVehicles.getSelectionModel().getSelectedItem();
-            cel = null;
             refresh();
         });
 
@@ -83,60 +79,13 @@ public class SamochodController {
             samochod = cmbVehicles.getSelectionModel().getSelectedItem();
         }
 
-        startLoop();
         refresh();
-    }
-
-    private void startLoop() {
-        AnimationTimer timer = new AnimationTimer() {
-            @Override
-            public void handle(long now) {
-                if (lastNanoTime == 0) {
-                    lastNanoTime = now;
-                    return;
-                }
-                double dt = (now - lastNanoTime) / 1_000_000_000.0;
-                lastNanoTime = now;
-
-                if (samochod != null && cel != null && samochod.wlaczony) {
-                    double predkosc = getPredkosc(samochod);
-                    double pixelsPerSec = predkosc * 2.5;
-
-                    if (pixelsPerSec > 0) {
-                        Pozycja akt = samochod.getAktPozycja();
-                        double dx = cel.getX() - akt.getX();
-                        double dy = cel.getY() - akt.getY();
-                        double dystans = Math.hypot(dx, dy);
-                        double krok = pixelsPerSec * dt;
-
-                        if (dystans <= krok || dystans < 1.0) {
-                            akt.aktualizujPozycje(dx, dy);
-                            cel = null;
-                        } else {
-                            akt.aktualizujPozycje((dx / dystans) * krok, (dy / dystans) * krok);
-                        }
-                        refresh();
-                    }
-                }
-            }
-        };
-        timer.start();
-    }
-
-    private double getPredkosc(Samochod auto) {
-        if (!auto.wlaczony) {
-            return 0.0;
-        }
-        int bieg = auto.skrzynia.getAktBieg();
-        double rpm = auto.silnik.getObroty();
-        return rpm * 0.02 * bieg;
     }
 
     private void onTrackClicked(MouseEvent event) {
         if (samochod == null) return;
-        double targetX = event.getX() - vehicleSprite.getFitWidth() / 2.0;
-        double targetY = event.getY() - vehicleSprite.getFitHeight() / 2.0;
-        cel = new Pozycja(Math.max(0, targetX), Math.max(0, targetY));
+        samochod.jedzDo(new Pozycja(event.getX(), event.getY()));
+        refresh();
     }
 
     @FXML
@@ -150,7 +99,6 @@ public class SamochodController {
     private void onIgnitionOff() {
         if (samochod == null) return;
         samochod.wylacz();
-        cel = null;
         refresh();
     }
 
@@ -160,7 +108,7 @@ public class SamochodController {
         try {
             samochod.skrzynia.zwiekszBieg();
         } catch (BrakSprzeglaException e) {
-            showErrorAlert("Błąd zmiany biegu", e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh();
     }
@@ -171,7 +119,7 @@ public class SamochodController {
         try {
             samochod.skrzynia.zmniejszBieg();
         } catch (BrakSprzeglaException e) {
-            showErrorAlert("Błąd zmiany biegu", e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh();
     }
@@ -218,7 +166,6 @@ public class SamochodController {
         if (wybrany == null) return;
 
         samochody.remove(wybrany);
-        cel = null;
         if (!samochody.isEmpty()) {
             cmbVehicles.getSelectionModel().selectFirst();
             samochod = cmbVehicles.getSelectionModel().getSelectedItem();
@@ -249,7 +196,9 @@ public class SamochodController {
         txtCarModel.setText(samochod.model);
         txtPlate.setText(samochod.nrRejest);
 
-        double predkosc = getPredkosc(samochod);
+        int bieg = samochod.skrzynia.getAktBieg();
+        double rpm = samochod.silnik.getObroty();
+        double predkosc = samochod.wlaczony ? rpm * 0.02 * bieg : 0.0;
         txtVelocity.setText(String.format("%.1f km/h", predkosc));
 
         Silnik silnik = samochod.silnik;
@@ -268,11 +217,11 @@ public class SamochodController {
         vehicleSprite.setTranslateY(samochod.getAktPozycja().getY());
     }
 
-    private void showErrorAlert(String title, String message) {
+    private void pokazBlad(String wiadomosc) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(title);
+        alert.setTitle("Błąd");
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(wiadomosc);
         alert.showAndWait();
     }
 }
